@@ -123,4 +123,16 @@ class AuthController extends Controller
             'user' => $user
         ]);
     }
+
+    public function deleteAccount(Request $request)
+    {
+        $user = $request->user();
+
+        $user->delete();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Account deleted successfully',
+        ]);
+    }
 }
