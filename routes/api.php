@@ -13,6 +13,10 @@ Route::post('/register', [AuthController::class, 'register']);
 Route::post('/verify-otp', [AuthController::class, 'verifyOtp']);
 Route::post('/login', [AuthController::class, 'login']);
 
+Route::post('/forgot-password', [AuthController::class, 'forgotPassword']);
+Route::post('/verify-forgot-password-otp', [AuthController::class, 'verifyForgotPasswordOtp']);
+Route::post('/reset-password', [AuthController::class, 'resetPassword']);
+
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/reminders', [ReminderController::class, 'store']);
     Route::get('/reminders', [ReminderController::class, 'index']);
@@ -23,6 +27,9 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/reminders/{id}', [ReminderController::class, 'show']);
     Route::put('/reminders/{id}', [ReminderController::class, 'update']);
     Route::delete('/reminders/{id}', [ReminderController::class, 'destroy']);
+
+    Route::put('/profile', [AuthController::class, 'updateProfile']);
+    Route::get('/profile', [AuthController::class, 'profile']);
 });
 
 Route::middleware('auth:sanctum')->delete(
